@@ -1,4 +1,4 @@
-# Matchly Agent Contract
+# Mtchly Agent Contract
 
 ## 1. Project
 
