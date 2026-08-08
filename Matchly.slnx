@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Matchly.Api/Matchly.Api.csproj" />
+    <Project Path="src/Matchly.Application/Matchly.Application.csproj" />
+    <Project Path="src/Matchly.Domain/Matchly.Domain.csproj" />
+    <Project Path="src/Matchly.Infrastructure/Matchly.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Matchly.Application.Tests/Matchly.Application.Tests.csproj" />
+    <Project Path="tests/Matchly.Architecture.Tests/Matchly.Architecture.Tests.csproj" />
+    <Project Path="tests/Matchly.Domain.Tests/Matchly.Domain.Tests.csproj" />
+    <Project Path="tests/Matchly.Infrastructure.Tests/Matchly.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
