@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Matchly.Domain\Matchly.Domain.csproj" />
+    <ProjectReference Include="..\Matchly.Application\Matchly.Application.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
