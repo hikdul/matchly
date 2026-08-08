@@ -1,126 +1,153 @@
-# Feature 001 — Like Profile
+# Feature: Like Profile
 
-## Goal
-
-Allow a user to express that they like another user.
-
-The feature must enforce the basic business rules for liking a profile.
-
----
-
-## User Story
-
-As a user,
-
-I want to like another user's profile,
-
-so that I can express my interest in that profile.
+**ID:** 001
+**Status:** Ready
+**Layer:** Domain
+**Type:** Business Behavior
 
 ---
 
-# Business Rules
+## 1. Goal
 
-## BR-001 — A user can like another user
+Allow a user to like another user's profile.
 
-Given two different users,
-
-when the first user likes the second user,
-
-the operation must succeed.
+The Domain model must enforce the business rules associated with liking a profile.
 
 ---
 
-## BR-002 — A user cannot like themselves
+## 2. Context
 
-Given a user,
+Matchly is a dating application.
 
-when that user attempts to like their own profile,
+A user can express interest in another user's profile by liking it.
 
-the operation must be rejected.
+The like behavior is a Domain business rule and must therefore be implemented in the Domain layer.
 
----
+The current feature only covers the act of liking a profile.
 
-## BR-003 — A user cannot like the same profile twice
-
-Given two users,
-
-when the first user has already liked the second user,
-
-and the first user tries to like the second user again,
-
-the second operation must be rejected.
+Persistence, HTTP APIs, authentication and matching are outside the scope of this feature.
 
 ---
 
-# Acceptance Criteria
+## 3. Business Rules
 
-### AC-001 — Successful like
+### BR-001 — A user can like another user
 
-- User A exists.
-- User B exists.
-- User A is different from User B.
-- User A likes User B.
-- The operation succeeds.
+A user may like another user.
 
-### AC-002 — Self-like rejection
+### BR-002 — A user cannot like themselves
 
-- User A exists.
-- User A attempts to like User A.
-- The operation fails.
-- The failure represents a business rule violation.
+A user must not be allowed to like their own profile.
 
-### AC-003 — Duplicate like rejection
+Attempting to do so must result in a domain error.
 
-- User A exists.
-- User B exists.
-- User A likes User B.
-- User A attempts to like User B again.
-- The second operation fails.
+### BR-003 — Duplicate likes are forbidden
+
+A user must not like the same profile more than once.
+
+Attempting to repeat an existing like must result in a domain error.
+
+### BR-004 — A successful like is observable
+
+After a successful like, the source user must report that the target user has been liked.
 
 ---
 
-# Out of Scope
+## 4. Acceptance Criteria
 
-This feature does NOT implement:
+### AC-001 — User can like another user
 
-- Matches
-- Messaging
-- Notifications
-- Recommendations
-- Authentication
-- Persistence
-- HTTP endpoints
-- UI
-- Payments
-- Subscription logic
+**Given** a source user and a different target user
+
+**When** the source user likes the target user
+
+**Then** the source user reports that the target user has been liked.
 
 ---
 
-# Technical Constraints
+### AC-002 — User cannot like themselves
 
-The business behavior belongs to the Domain layer.
+**Given** a user
 
-The implementation must not require:
+**When** the user attempts to like themselves
 
-- ASP.NET Core
-- Entity Framework Core
-- PostgreSQL
-- HTTP
-- external services
-
-The behavior must be testable without infrastructure.
+**Then** the operation is rejected with a domain error.
 
 ---
 
-# Definition of Done
+### AC-003 — User cannot like the same profile twice
 
-The feature is complete when:
+**Given** a source user that has already liked a target user
 
-1. All acceptance criteria have automated tests.
-2. Tests initially fail before implementation.
-3. Production code makes all tests pass.
-4. Architecture tests pass.
-5. `dotnet build` passes.
-6. `dotnet test` passes.
-7. No unrelated functionality is implemented.
-8. No unrelated files are modified.
+**When** the source user attempts to like the same target user again
+
+**Then** the operation is rejected with a domain error.
+
+---
+
+## 5. Constraints
+
+The implementation must:
+
+* Keep the business behavior in the Domain layer.
+* Keep the Domain layer independent from infrastructure frameworks.
+* Not introduce persistence concerns.
+* Not introduce HTTP concerns.
+* Not introduce authentication concerns.
+* Not introduce matching behavior.
+* Not implement functionality outside this specification.
+* Follow the project rules defined in `AGENTS.md`.
+* Follow the TDP workflow defined in `docs/workflows/tdp-feature-workflow.md`.
+
+---
+
+## 6. Out of Scope
+
+The following are explicitly excluded from this feature:
+
+* User registration.
+* User authentication.
+* Profile creation.
+* Profile editing.
+* Profile discovery.
+* Match creation.
+* Mutual likes.
+* Messaging.
+* Notifications.
+* Persistence.
+* Database integration.
+* API endpoints.
+* Frontend implementation.
+
+---
+
+## 7. Expected Domain Behavior
+
+The Domain model should expose behavior that allows the application to express:
+
+```text
+user likes target
+```
+
+and determine:
+
+```text
+user has liked target
+```
+
+The specification does not prescribe the internal implementation.
+
+The implementation details are left to the agent as long as all business rules and acceptance criteria are satisfied.
+
+---
+
+## 8. Validation
+
+The feature is complete only when:
+
+1. All acceptance criteria are represented by automated tests.
+2. The tests pass.
+3. The complete solution builds successfully.
+4. The complete test suite passes.
+5. Architecture tests pass.
+6. No unrelated files are modified.
