@@ -6,6 +6,7 @@
     <Project Path="src/Matchly.Infrastructure/Matchly.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Matchly.Api.Tests/Matchly.Api.Tests.csproj" />
     <Project Path="tests/Matchly.Application.Tests/Matchly.Application.Tests.csproj" />
     <Project Path="tests/Matchly.Architecture.Tests/Matchly.Architecture.Tests.csproj" />
     <Project Path="tests/Matchly.Domain.Tests/Matchly.Domain.Tests.csproj" />

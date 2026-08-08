@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Matchly.Application\Matchly.Application.csproj" />
+    <ProjectReference Include="..\Matchly.Infrastructure\Matchly.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
