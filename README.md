@@ -45,4 +45,18 @@ Each feature must be:
 5. Validated
 6. Reviewed
 
+## Database
+
+The application uses PostgreSQL. To start a local database with Docker:
+
+```bash
+docker compose up -d
+```
+
+This starts `matchly-postgres` on `localhost:5432` with database `matchly`
+and user `postgres` (trust auth, local development only).
+
+On startup, the API creates the database schema automatically via
+`EnsureCreatedAsync`, so no migration step is required.
+
 

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: matchly-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: matchly
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - matchly-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  matchly-postgres-data:
