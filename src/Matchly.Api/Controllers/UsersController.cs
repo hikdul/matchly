@@ -25,6 +25,12 @@ public sealed class UsersController : ControllerBase
         _deleteUserHandler = deleteUserHandler;
     }
 
+    [HttpGet("h")]
+    public async Task<IActionResult> health()
+    {
+      return Ok("todo va bien");
+    }
+
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
