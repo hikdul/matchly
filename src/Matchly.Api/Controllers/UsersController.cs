@@ -28,7 +28,7 @@ public sealed class UsersController : ControllerBase
     [HttpGet("h")]
     public async Task<IActionResult> health()
     {
-      return Ok("todo va bien");
+      return Ok("Solo se prueban cositas");
     }
 
     [HttpPost]

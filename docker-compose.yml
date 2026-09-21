@@ -11,6 +11,43 @@ services:
       - "5432:5432"
     volumes:
       - matchly-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d matchly"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    image: matchly:multi-stage
+    container_name: matchly-api
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__Matchly: Host=postgres;Port=5432;Database=matchly;Username=postgres
+
+  api-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: matchly-api-dev
+    ports:
+      - "8081:8080"
+    environment:
+      ConnectionStrings__Matchly: Host=postgres;Port=5432;Database=matchly;Username=postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/src
+      - matchly-api-dev-bin:/src/src/Matchly.Api/bin
+      - matchly-api-dev-obj:/src/src/Matchly.Api/obj
+      - matchly-api-dev-nuget:/root/.nuget/packages
 
 volumes:
   matchly-postgres-data:
+  matchly-api-dev-bin:
+  matchly-api-dev-obj:
+  matchly-api-dev-nuget:
